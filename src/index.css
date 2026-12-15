@@ -1,0 +1,83 @@
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Manrope', sans-serif;
+  --font-bangla: 'Hind Siliguri', sans-serif;
+  --color-paper: #050e0b;
+  --color-ink: #eff9f3;
+  --color-muted: #b1c9bd;
+  --color-night: #071c17;
+  --color-mint: #94edbf;
+  --color-gold: #f2c66d;
+  --color-victory: #cf1737;
+  --animate-signal: signal 950ms ease-in-out infinite alternate;
+  --animate-halo: halo 9s ease-in-out infinite alternate;
+  --animate-hovercraft: hovercraft 6s ease-in-out infinite;
+}
+
+@keyframes signal {
+  from { transform: scaleY(.48); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes halo {
+  from { opacity: .5; transform: scale(.92); }
+  to { opacity: 1; transform: scale(1.06); }
+}
+
+@keyframes hovercraft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+@utility levitate {
+  border: 1px solid transparent;
+  background:
+    radial-gradient(ellipse at 90% 0%, #164333 0%, transparent 58%) padding-box,
+    linear-gradient(155deg, #0c211a, #07140f 67%, #0c2c20) padding-box,
+    linear-gradient(135deg, #65e3ad 0%, #235343 26%, #194134 71%, #3dac83 100%) border-box;
+  box-shadow: inset 0 1px 0 #beffe421, 0 11px 20px #0008, 0 0 22px #19e79b12;
+}
+
+@utility hot-frame {
+  border: 2px solid transparent;
+  background:
+    radial-gradient(ellipse at 50% 45%, #1a5b33 0%, transparent 69%) padding-box,
+    radial-gradient(ellipse at 16% 95%, #3d111b, transparent 42%) padding-box,
+    linear-gradient(150deg, #0a2219, #040e0b 82%) padding-box,
+    conic-gradient(from 95deg, #e71332, #ff5566, #a90b24, #ff3048, #700c1e, #fb5062, #ed1434) border-box;
+  box-shadow: inset 0 0 27px #f2234736, 0 0 20px #e719362f, 0 22px 54px #000a;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    color-scheme: dark;
+    background: radial-gradient(ellipse at 52% 13%, #0b2d20 0%, transparent 55rem), #050e0b;
+    color: var(--color-ink);
+  }
+  button:not(:disabled), select { cursor: pointer; }
+  [lang='bn'] { font-family: var(--font-bangla); }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

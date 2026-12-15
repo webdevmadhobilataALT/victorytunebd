@@ -1,0 +1,11 @@
+{% load admin_list i18n bangla %}
+<p class="paginator">
+{% if pagination_required %}
+{% for i in page_range %}
+    {% paginator_number cl i %}
+{% endfor %}
+{% endif %}
+{% if cl.result_count == 1 %}১টি গান{% else %}{{ cl.result_count|bangla_digits }}টি গানের তালিকা{% endif %}
+{% if show_all_url %}<a href="{{ show_all_url }}" class="showall">{% translate 'Show all' %}</a>{% endif %}
+{% if cl.formset and cl.result_count %}<input type="submit" name="_save" class="default" value="{% translate 'Save' %}">{% endif %}
+</p>

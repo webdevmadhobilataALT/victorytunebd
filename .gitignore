@@ -1,0 +1,75 @@
+# =====================================================================
+#  Victory Tune BD: React (Vite + pnpm) frontend + Django backend
+# =====================================================================
+
+# ---------------------------------------------------------------------
+#  Secrets and environment files
+# ---------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ---------------------------------------------------------------------
+#  Node / Vite / pnpm (frontend)
+# ---------------------------------------------------------------------
+node_modules/
+dist/
+build/
+.cache/
+.vite/
+vite.config.*.timestamp-*
+*.tsbuildinfo
+.pnpm-store/
+*-debug.log*
+
+# ---------------------------------------------------------------------
+#  Python / Django (backend)
+# ---------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Uploaded song clips (admin uploads; back them up separately)
+media/
+
+# Output of: python manage.py collectstatic
+staticfiles/
+
+# ---------------------------------------------------------------------
+#  Logs and temporary files
+# ---------------------------------------------------------------------
+logs/
+*.log
+*.tmp
+.tmp-*
+.claude-replay.*
+
+# ---------------------------------------------------------------------
+#  Editors and operating systems
+# ---------------------------------------------------------------------
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------------------------------------------------------------------
+#  Figma Make / agent platform state (not project source).
+#  In the single-repo workspace layout the repo root is the workspace
+#  root, so these folders land inside this repo.
+# ---------------------------------------------------------------------
+/.figma/design-context/
+/.plugins/
+/.opencode-skills/

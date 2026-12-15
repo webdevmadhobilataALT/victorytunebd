@@ -1,0 +1,10 @@
+{
+  "description": "Test your knowledge of Bangladesh’s patriotic songs in an immersive Victory Day music game with timed challenges, scores, and leaderboards.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
