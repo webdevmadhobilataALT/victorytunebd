@@ -493,6 +493,6 @@ export default function App() {
         {route === 'results' && result !== null && <Results correct={result} onStart={start}/>}
       </motion.div>
     </main>
-    {route !== 'play' && <footer className="levitate mx-auto mb-4 w-[calc(100%-1.5rem)] max-w-[1440px] rounded-[1.35rem] sm:w-[calc(100%-3rem)]"><div className={`${shell} flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-4`}><Logo/><p className="text-sm font-semibold text-muted">বাংলাদেশের বিজয় দিবস উদ্‌যাপনে।</p><a href="#about" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-extrabold text-mint">খেলা সম্পর্কে <Icon name="arrow" size={16}/></a></div><p className="border-t border-[#355a4b] px-4 py-3 text-center text-xs font-semibold text-muted">Copyright © 2025 • Built By: Dev Soma Jahan Madhobilata</p></footer>}
+    {route !== 'play' && <footer className="levitate mx-auto mb-4 w-[calc(100%-1.5rem)] max-w-[1440px] rounded-[1.35rem] sm:w-[calc(100%-3rem)]"><div className={`${shell} flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-4`}><Logo/><p className="text-sm font-semibold text-muted">বাংলাদেশের বিজয় দিবস উদ্‌যাপনে।</p><a href="#about" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-extrabold text-mint">খেলা সম্পর্কে <Icon name="arrow" size={16}/></a></div><p className="border-t border-[#355a4b] px-4 py-3 text-center text-xs font-semibold text-muted">Copyright © 2026 • Built By: Dev Soma Jahan Madhobilata</p></footer>}
   </MotionConfig>
 }
