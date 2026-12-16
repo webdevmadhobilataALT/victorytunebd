@@ -19,14 +19,37 @@ from django.utils.deconstruct import deconstructible
 
 RESOURCE_TYPE = "video"
 # Song.uploaded checks every clip on each quiz request. The free plan allows
-# 500 Admin API calls an hour, so confirmed clips are remembered for an hour.
+# 500 Admin API calls an hour, so one call lists the whole folder and the
+# confirmed clips are remembered for an hour.
 EXISTS_CACHE_SECONDS = 3600
+LIST_RETRY_SECONDS = 60
 
 
 @deconstructible
 class CloudinaryClipStorage(Storage):
     def __init__(self):
         self._known = {}
+        self._listed_folders = {}
+
+    def _list_folder(self, name):
+        """One Admin API call marks every clip in the folder as existing."""
+        folder = str(PurePosixPath(name).parent)
+        listed = self._listed_folders.get(folder)
+        if listed is not None and time.monotonic() - listed < LIST_RETRY_SECONDS:
+            return
+        self._listed_folders[folder] = time.monotonic()
+        cursor = None
+        while True:
+            options = {"type": "upload", "prefix": f"{folder}/", "max_results": 500}
+            if cursor:
+                options["next_cursor"] = cursor
+            page = cloudinary.api.resources(resource_type=RESOURCE_TYPE, **options)
+            now = time.monotonic()
+            for resource in page.get("resources", []):
+                self._known[f"{resource['public_id']}.{resource['format']}"] = now
+            cursor = page.get("next_cursor")
+            if not cursor:
+                return
 
     @staticmethod
     def _split(name):
@@ -58,6 +81,13 @@ class CloudinaryClipStorage(Storage):
         return cloudinary.api.resource(public_id, resource_type=RESOURCE_TYPE)
 
     def exists(self, name):
+        checked = self._known.get(name)
+        if checked is not None and time.monotonic() - checked < EXISTS_CACHE_SECONDS:
+            return True
+        try:
+            self._list_folder(name)
+        except Exception:
+            pass
         checked = self._known.get(name)
         if checked is not None and time.monotonic() - checked < EXISTS_CACHE_SECONDS:
             return True
