@@ -38,8 +38,10 @@ htmlcov/
 .mypy_cache/
 .ruff_cache/
 
-# Uploaded song clips (admin uploads; back them up separately)
-media/
+# Uploaded media: everything except the song clips, which ship with the
+# repo so the Render deploy can serve them (Render's disk is wiped on deploy)
+media/*
+!media/victory-clips/
 
 # Output of: python manage.py collectstatic
 staticfiles/
