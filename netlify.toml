@@ -1,0 +1,14 @@
+# Netlify: React + Vite frontend. Set VITE_API_BASE_URL in
+# Site configuration -> Environment variables (the Render backend URL).
+[build]
+  command = "pnpm build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Single-page app: unknown paths load index.html.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

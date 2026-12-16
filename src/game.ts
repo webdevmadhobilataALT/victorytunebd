@@ -13,7 +13,9 @@ export type Question = {
 export type Quiz = { available: number; questions: Question[] }
 
 export async function loadQuiz(signal: AbortSignal): Promise<Quiz> {
-  const endpoint = import.meta.env.VITE_QUIZ_URL || '/api/victory-music/quiz/'
+  // Netlify build: VITE_API_BASE_URL = the Render backend, e.g. https://victory-tune-bd.onrender.com
+  const apiBase = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '')
+  const endpoint = import.meta.env.VITE_QUIZ_URL || `${apiBase}/api/victory-music/quiz/`
   const response = await fetch(endpoint, { signal, cache: 'no-store', credentials: 'same-origin' })
   if (!response.ok) throw new Error('Quiz unavailable')
   const data: Quiz = await response.json()

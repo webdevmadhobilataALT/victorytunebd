@@ -75,3 +75,7 @@ desktop.ini
 /.figma/design-context/
 /.plugins/
 /.opencode-skills/
+
+# Data export for moving SQLite -> Neon (contains password hashes)
+production-data.json
+!.env.example

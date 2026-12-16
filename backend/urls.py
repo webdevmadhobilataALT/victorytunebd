@@ -17,9 +17,9 @@ urlpatterns = [
 # In production, let the web server (nginx, etc.) serve MEDIA_ROOT.
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
-else:
-    # Small single-server deploy (Render): song clips ship with the repo and
-    # are served by Django. Move media to object storage if traffic grows.
+elif not settings.USE_CLOUDINARY:
+    # Single-server deploy without Cloudinary: clips on local disk, served by Django.
+    # With Cloudinary the quiz API returns Cloudinary URLs instead.
     urlpatterns += [
         re_path(r"^media/(?P<path>.*)$", serve, {"document_root": settings.MEDIA_ROOT})
     ]

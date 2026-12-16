@@ -1,0 +1,14 @@
+.git
+node_modules
+dist
+staticfiles
+media
+db.sqlite3*
+*.json.gz
+production-data.json
+.env
+.env.*
+**/__pycache__
+src
+public
+.figma
