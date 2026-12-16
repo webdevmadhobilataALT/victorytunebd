@@ -363,7 +363,6 @@ function Gameplay({ questions, onComplete }: { questions: Question[]; onComplete
     </div>
     {revealed && <div role="status" className={`mx-auto mt-3 max-w-[1160px] rounded-xl border px-4 py-3 ${successful ? 'border-[#55c897] bg-[#123729] text-mint' : 'border-[#d45669] bg-[#351820] text-[#ffb7c2]'}`}>
       <p className="text-lg font-bold">{successful ? 'সঠিক! +১ পয়েন্ট' : status === 'interrupted' ? 'সুর বাজানো বন্ধ হয়েছে · +০ পয়েন্ট' : pick === -1 ? 'সময় শেষ! +০ পয়েন্ট' : 'উত্তর মেলেনি · +০ পয়েন্ট'} <span className="font-semibold text-white">· সঠিক উত্তর: {correctTitle}</span></p>
-      <p className="mt-1 text-sm text-ink">{historyNotes[index % historyNotes.length]}</p>
     </div>}
     <div className="mx-auto mt-3 flex max-w-[1160px] flex-wrap items-end justify-between gap-3 border-t border-mint/25 pt-3 sm:mt-4">
       <div className="min-w-28 grow pb-1"><p className="mb-1.5 text-sm font-semibold text-muted">{digits(answers.length)} / {digits(questions.length)} প্রশ্ন শেষ</p><progress className="block h-2 w-full overflow-hidden rounded-full border border-[#408269] bg-[#0d2f24] [&::-moz-progress-bar]:bg-mint [&::-webkit-progress-bar]:bg-[#0d2f24] [&::-webkit-progress-value]:rounded-full [&::-webkit-progress-value]:bg-mint" aria-label="রাউন্ডের অগ্রগতি" value={answers.length} max={questions.length}/></div>
